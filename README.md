@@ -1,90 +1,86 @@
-# Welcome to My GitHub! 🚀
+# Hi, I'm Robert 👋
 
-Hey, I’m Robert, a third-year Computing Science student at the University of Alberta. I like building systems from the ground up to understand how they work, from a custom 16-bit ISA with its own emulator and assembler to a floating-point format implemented with bitwise operations. I’ve also applied that hands-on approach to robotics: I built a LEGO EV3 differential-drive robot and used kinematic models, wheel encoders, and physical measurements to generate trajectories, calibrate its motion, and evaluate odometry. My coursework includes computer architecture, operating systems, robotics, and software engineering, and I also work with Python and statistics for data analysis and machine learning.
+Third-year Computing Science student at the University of Alberta. I like building systems from the ground up to understand how they work, and I'm now focused on **bringing AI into physical and industrial systems**: microcontrollers, robotics and the processes they run.
 
----
-
-## 🧑‍💻 About Me
-
-- 🎓 **Currently:** 3rd-year Computing Science student at University of Alberta
-- 🎯 **Goals:**
-  - improve expertise in computer architecture, instruction set design, and low-level systems programming in C
-  - build reliable, numerically-sound software by understanding computation at the bit level
-  - apply statistical reasoning to validate and interpret real-world data systems, not just build models
+- 🎓 **Currently:** 3rd-year Computing Science (Mathematics minor), University of Alberta
+- 🛩️ **UAARG:** Software & Electrical team member; firmware lead for **Fennec**, a GNSS tracking payload, from January 2027
+- 🏭 **Industry:** four summers on the production floor at WIKA Instruments Canada, Edmonton
 - 📫 **Reach me:** [LinkedIn](https://www.linkedin.com/in/robert-polishchuk/)
 
 ---
 
-## 🔍 What I’m Practicing
+## 🎯 What I'm working toward
 
-Through coursework and personal projects, I practice:
-  - computer architecture and how instructions execute at the hardware level
-  - low-level programming in C, including bitwise operations and memory management
-  - numerical representation, precision, and performance (floating-point, fixed-width types)
-  - programming in Python and SQL for data processing and modelling
-  - applying statistical concepts to evaluate and validate real-world systems
+- Running AI on real hardware: sensors, microcontrollers and machines, not just notebooks
+- Embedded C and firmware on STM32 and ESP32
+- Using data and AI tools to improve real manufacturing and business processes
 
 ---
-
-## 🛠 Tech Stack
-
-**Programming & Data**
-- Python (pandas, NumPy, matplotlib, scikit-learn, SQLite, ev3dev2)
-- C/C++, C#
-- SQL
-- HTML, CSS, JavaScript
-- MATLAB
-
-  
-**Methods & Systems**
-- Exploratory data analysis and causal reasoning to distinguish meaningful patterns from misleading correlations
-- Regression and quantitative analysis for business and system-level questions
-- Embedded systems and robotics, including kinematic modelling, sensor integration, and odometry
-- Computer architecture, instruction set design, and low-level programming
-- Numerical computing, including floating-point representation, precision, rounding, and error analysis
-
-
-**Tools**
-- Git & GitHub
-- GCC / Unix-based development environment
-- Jupyter Notebook
-- Tableau
-
----
-
 
 ## 📂 Featured Projects
 
-### 🖥️ RIZC-CCI - Custom ISA Emulator & Assembler
-Project focused on low-level CPU emulation and instruction set design.
-- designed a custom 16-bit instruction set architecture with a full fetch–decode–execute pipeline
-- implemented a 16-register file, byte-addressable memory, and PC-relative branch handling in C
-- built a companion Python assembler that resolves labels and compiles assembly into the emulator's machine code
+### 🤖 Vision-Guided Robotic Arm for Tic-Tac-Toe (team of 3)
+A low-cost 6-DOF arm that plays physical tic-tac-toe against a person.
+- overhead camera reads the board with ArUco markers and a homography, and verifies every move
+- minimax game AI picks the robot's move; validated Teach & Replay routes drive pick-and-place
+- ESP32-S3 running MicroPython drives six servos through a PCA9685 over I²C
+- my part: the per-joint calibration that converts servo pulses to joint angles for the kinematic model
 
-  🔗 https://github.com/rpolishchuk3/RIZC-CCI-A-16-bit-Assembly-Interpreter-in-C
+  🔗 https://github.com/ruslanku/vision-guided-tic-tac-toe
 
-### 🤖 Differential-Drive Robot: Kinematic Modelling, Calibration & Odometry
-A LEGO EV3 differential-drive robot that turns kinematic models into measured, real-world motion.
-- generated lemniscate trajectories from real-time curvature, updating wheel speeds every 30 ms
+### 🏕️ Pitch: Campsite Lottery App (team of 6)
+An Android app for reserving popular campsites through a fair lottery.
+- Kotlin, Jetpack Compose, MVVM with a use-case layer, Hilt, Firebase
+- automatic winner draws with WorkManager; waitlist redraws when someone declines
+- unit and instrumented tests with fake repositories, delivered in sprints with pull-request reviews
+
+  🔗 https://github.com/CMPUT301F26sirius/sirius-timewarp
+
+### 🚗 Differential-Drive Robot: Kinematics, Calibration & Odometry
+A LEGO EV3 robot that turns kinematic models into measured, real-world motion.
+- generated lemniscate trajectories from real-time curvature
 - calibrated effective track width after test circles traced 7% larger than commanded
 - built 20 Hz encoder odometry, averaging 6.1 cm position error against ground truth
 
   🔗 https://github.com/rpolishchuk3/ev3-diff-drive-kinematics
 
-### ⚙️ Float From Scratch (Custom 32-bit Floating Point in C)
-Project focused on low-level implementation of floating-point arithmetic.
-- designed a custom 32-bit floating-point format with modified exponent/mantissa tradeoff
-- implemented conversion, addition, and normalization using bitwise operations
-- replicated core floating-point behavior without using built-in `float` or `double`
+### 🖥️ RIZC-CCI: 16-bit ISA Emulator
+- implemented a CPU emulator in C from a given 16-bit ISA specification: fetch-decode-execute loop, register file, byte-addressable memory
+- handled sign-extended PC-relative branches and added a debug build that disassembles each executed instruction
+
+  🔗 https://github.com/rpolishchuk3/RIZC-CCI-A-16-bit-Assembly-Interpreter-in-C
+
+### ⚙️ Float From Scratch
+- implemented a specified 1/5/26-bit floating-point format in C using only integer and bitwise operations
+- built IEEE 754 conversion and an FPU-style adder with normalization, subnormals and saturation
 
   🔗 https://github.com/rpolishchuk3/Float-From-Scratch
 
-### 🧬 Diabetes Prediction Model
-Predict diabetes risk instantly with a clean, end-to-end machine learning web app.
-- built full pipeline from data to model to web app
-- trained Random Forest on 100k plus records with about 90 percent accuracy
-- real time predictions with clear probabilities and simple UI
+### 🧬 Diabetes Risk Prediction App
+- trained a random forest on 100,000 records with a 9:1 class imbalance (90.8% test accuracy)
+- deployed it as a Flask web app that returns a risk probability in one step
 
   🔗 https://github.com/rpolishchuk3/Diabetes-Prediction-Model
+
+---
+
+## 🛠 Tech Stack
+
+**Languages:** C, Python, Kotlin, SQL, MATLAB, RISC-V Assembly, Bash, JavaScript
+
+**Embedded & Hardware:** STM32 (register-level C), ESP32-S3, MicroPython, UART, I²C, PWM, Altium Designer, soldering
+
+**Robotics & Vision:** kinematics, calibration, odometry, OpenCV, ArUco tracking
+
+**Data & AI:** pandas, NumPy, scikit-learn, Tableau, Microsoft 365 Copilot, Claude, ChatGPT
+
+**Tools:** Git, GitHub, Linux, GCC, Make, Android Studio
+
+---
+
+## 📜 Certifications
+
+- Microsoft Applied Skills: Streamline Business Workflows with AI Chat (2026)
+- Anthropic: AI Fluency, Framework and Foundations (2026)
 
 ### *Thanks for visiting!*
